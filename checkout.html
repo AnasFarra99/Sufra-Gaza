@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>إتمام الطلب | سُفرة غزّة</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script defer src="js/sources.js"></script>
+    <script defer src="js/data.js"></script>
+    <script defer src="js/main.js"></script>
+    <script defer src="js/catalog.js"></script>
+    <script defer src="js/orders.js"></script>
+  </head>
+  <body>
+    <!-- يظهر التنقل أسفل الهاتف وأعلى الشاشات الواسعة -->
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="index.html"><i></i>سُفرة <b>غزّة</b></a>
+        <nav>
+          <a href="index.html"
+            ><svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z" /></svg
+            >الرئيسية</a
+          ><a href="restaurants.html"
+            ><svg aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                d="M4 10v11h16V10M2 10l3-7h14l3 7q-2 4-5 0-2 4-5 0-2 4-5 0-3 4-5 0M9 21v-6h6v6"
+              /></svg
+            >المطاعم</a
+          ><a href="explore.html"
+            ><svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3 3v6q3 5 6 0V3M6 3v18M19 3q-6 3-5 11h5M19 3v18" /></svg
+            >الوجبات</a
+          ><a href="favorites.html"
+            ><svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M12 21 3 12C-2 4 7 0 12 7c5-7 14-3 9 5Z" /></svg
+            >المفضلة</a
+          ><a href="orders.html"
+            ><svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M5 3h14v18l-3-2-4 2-4-2-3 2ZM9 8h6M9 13h5" /></svg
+            >طلباتي</a
+          >
+        </nav>
+        <div class="row">
+          <button id="theme" aria-label="المظهر"></button
+          ><a class="primary" href="cart.html"
+            ><svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M4 7h16l1 14H3ZM8 9V6a4 4 0 018 0v3" />
+            </svg>
+            السلة <b id="count">0</b></a
+          >
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <h1 class="heading">إتمام الطلب</h1>
+      <section id="empty">
+        <h2>سلّتك فارغة</h2>
+        <a class="primary" href="index.html">اختر مطعماً</a>
+      </section>
+      <div id="checkout" class="columns">
+        <section class="panel">
+          <h2 id="shop"></h2>
+          <div id="lines"></div>
+          <a href="menu.html" id="more">+ تعديل السلة</a>
+          <div class="bar">الوجبات <b id="subtotal"></b></div>
+          <div class="bar">التوصيل التقديري <b id="fee"></b></div>
+          <div class="bar total">الإجمالي التقديري <b id="total"></b></div>
+        </section>
+        <!-- عنوان التوصيل مطلوب فقط عند اختيار الدليفري -->
+        <form class="panel" id="order">
+          <h2>تفاصيل الطلب</h2>
+          <div class="tools">
+            <label
+              ><input type="radio" name="mode" value="delivery" checked />
+              توصيل</label
+            ><label
+              ><input type="radio" name="mode" value="pickup" /> استلام من
+              المطعم</label
+            >
+          </div>
+          <label
+            >الاسم<input
+              id="customer"
+              required
+              maxlength="50"
+              autocomplete="off"
+              placeholder="اسم للتجربة" /></label
+          ><label
+            >رقم الجوال<input
+              type="tel"
+              dir="ltr"
+              id="phone"
+              required
+              maxlength="22"
+              placeholder="05X XXX XXXX"
+          /></label>
+          <label
+            >موعد الطلب<select id="when">
+              <option>أقرب وقت</option>
+              <option>اختيار موعد</option>
+            </select></label
+          >
+          <label id="timeBox" hidden
+            >التاريخ والوقت<input
+              type="datetime-local"
+              id="time"
+              disabled
+              required
+          /></label>
+          <label id="addressLabel"
+            >منطقة التوصيل وأقرب معلم<input
+              required
+              id="address"
+              maxlength="130"
+              placeholder="استخدم عنواناً تجريبياً"
+          /></label>
+          <label
+            >ملاحظات (اختياري)<textarea
+              id="notes"
+              maxlength="180"
+              rows="2"
+            ></textarea>
+          </label>
+          <p>
+            الطلب تجريبي. استخدم بيانات افتراضية. المستلم أنس
+            <bdi>+972 59-930-7388</bdi> وليس المطعم.
+          </p>
+          <button class="primary">مراجعة الطلب</button>
+        </form>
+      </div>
+      <dialog id="confirmation">
+        <h2>راجع طلبك</h2>
+        <p id="message"></p>
+        <p>يفتح واتساب مع أنس. تختار بنفسك إن كنت تريد إرسال الرسالة.</p>
+        <a id="send" class="primary" target="_blank" rel="noopener noreferrer"
+          >فتح واتساب أنس</a
+        >
+        <button id="back">تعديل الطلب</button>
+      </dialog>
+    </main>
+    <footer>
+      <div class="wrap bar">
+        <a class="brand" href="index.html"><i></i>سُفرة <b>غزّة</b></a>
+        <p>
+          مشروع تعليمي · الصور توضيحية والأسعار والتوصيل تقديرية. الطلبات
+          التجريبية موجّهة لأنس فقط.
+        </p>
+        <span>إعداد المشروع — أنس الفرا</span>
+      </div>
+    </footer>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>
